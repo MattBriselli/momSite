@@ -68,6 +68,12 @@ test('Arioso String Quartet canonical routes, 301 redirects, SEO schemas & agent
           body.includes('G-83VLJ0XRJ0') && body.includes("h === 'ariosoquartet.com'"),
           `${route.path} includes prod-gated GA4 snippet`
         );
+        if (route.path === '/music') {
+          t.ok(
+            body.includes('"@type":"VideoObject"') && body.includes('"uploadDate":"2011-03-05T19:17:43-08:00"'),
+            '/music VideoObject JSON-LD includes uploadDate'
+          );
+        }
       }
 
       // 2. Legacy 301 Redirects
