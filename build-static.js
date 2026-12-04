@@ -9,6 +9,7 @@ const {
   generateSeoAndAgentAssets
 } = require('./generate-seo-assets');
 const REVIEWS = require('./data/reviews.json');
+const FAQS = require('./data/faqs.json');
 
 const DIST_DIR = path.join(__dirname, 'dist');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -59,7 +60,8 @@ async function buildStaticSite() {
       venuesData: VENUES_DATA,
       regionMeta: REGION_META,
       categoryMeta: CATEGORY_META,
-      reviews: REVIEWS
+      reviews: REVIEWS,
+      faqs: FAQS
     });
 
     fs.writeFileSync(path.join(DIST_DIR, `${page.slug}.html`), html, 'utf8');

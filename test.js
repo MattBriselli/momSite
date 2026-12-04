@@ -68,10 +68,22 @@ test('Arioso String Quartet canonical routes, 301 redirects, SEO schemas & agent
           body.includes('G-83VLJ0XRJ0') && body.includes("h === 'ariosoquartet.com'"),
           `${route.path} includes prod-gated GA4 snippet`
         );
+        if (route.path === '/') {
+          t.ok(
+            body.includes('"@type":"WebSite"') && body.includes('"name":"Arioso String Quartet"'),
+            '/ emits WebSite JSON-LD'
+          );
+        }
         if (route.path === '/music') {
           t.ok(
             body.includes('"@type":"VideoObject"') && body.includes('"uploadDate":"2011-03-05T19:17:43-08:00"'),
             '/music VideoObject JSON-LD includes uploadDate'
+          );
+        }
+        if (route.path === '/reviews') {
+          t.ok(
+            body.includes('"@type":"Review"') && body.includes('"numberOfItems":15'),
+            '/reviews emits structured Review ItemList JSON-LD'
           );
         }
       }
@@ -105,12 +117,21 @@ test('Arioso String Quartet canonical routes, 301 redirects, SEO schemas & agent
 
       const llms = await requestPath('/llms.txt');
       t.equal(llms.statusCode, 200, '/llms.txt returns 200');
-      t.ok(llms.body.includes('Carol Briselli'), '/llms.txt includes ensemble facts');
+      t.ok(llms.body.includes('Carol Briselli') && llms.body.includes('theknot.com'), '/llms.txt includes ensemble facts & The Knot');
+
+      const llmsFull = await requestPath('/llms-full.txt');
+      t.equal(llmsFull.statusCode, 200, '/llms-full.txt returns 200');
+      t.ok(llmsFull.body.includes('Why should we hire Arioso?'), '/llms-full.txt includes all 13 synced FAQs');
 
       const repJson = await requestPath('/repertoire.json');
       t.equal(repJson.statusCode, 200, '/repertoire.json returns 200');
       const repParsed = JSON.parse(repJson.body);
       t.ok(repParsed.totalSelections > 500, `/repertoire.json contains ${repParsed.totalSelections} selections`);
+      t.ok(
+        Array.isArray(repParsed.searchAliases?.['Concerning Hobbits - Howard Shore']) &&
+          repParsed.searchAliases['Concerning Hobbits - Howard Shore'].includes('The Lord of the Rings'),
+        '/repertoire.json exposes searchAliases for Concerning Hobbits'
+      );
 
       const venJson = await requestPath('/venues.json');
       t.equal(venJson.statusCode, 200, '/venues.json returns 200');

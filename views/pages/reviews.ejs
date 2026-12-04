@@ -1,10 +1,46 @@
 <%
+  const baseUrl = typeof siteUrl !== 'undefined' ? siteUrl : 'https://ariosoquartet.com';
   const allReviews = typeof reviews !== 'undefined' ? reviews : [];
   // Featured picks: most recent, and each covers a different strength
   // (elegance + easy planning / value + personal arranging / professionalism).
   const featuredNames = ['Casey H.', 'Kristin B.', 'Betsy Z.'];
   const featuredReviews = featuredNames.map((n) => allReviews.find((r) => r.author === n)).filter(Boolean);
   const moreReviews = allReviews.filter((r) => !featuredNames.includes(r.author));
+
+  const reviewsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Arioso String Quartet Client Reviews',
+    numberOfItems: allReviews.length,
+    itemListElement: allReviews.map((r, idx) => {
+      const reviewObj = {
+        '@type': 'Review',
+        name: r.title,
+        reviewBody: r.body,
+        datePublished: r.iso,
+        author: { '@type': 'Person', name: r.author },
+        itemReviewed: { '@id': baseUrl + '/#ensemble' }
+      };
+      if (r.stars) {
+        reviewObj.reviewRating = {
+          '@type': 'Rating',
+          ratingValue: r.stars,
+          bestRating: 5
+        };
+      }
+      if (r.source) {
+        reviewObj.publisher = { '@type': 'Organization', name: r.source };
+      }
+      if (r.link) {
+        reviewObj.url = r.link;
+      }
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: reviewObj
+      };
+    })
+  };
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +48,8 @@
     <%- include('../partials/head.ejs', {
         canonicalPath: '/reviews',
         pageTitle: 'Client Reviews',
-        pageDescription: 'Read wedding reviews of the Arioso String Quartet from couples and families across the Greater Philadelphia area, from The Bash, WeddingWire, GigMasters, and Thumbtack.'
+        pageDescription: 'Read wedding reviews of the Arioso String Quartet from couples and families across the Greater Philadelphia area, from The Bash, WeddingWire, GigMasters, and Thumbtack.',
+        extraJsonLd: reviewsSchema
     }) %>
 </head>
 <body>
