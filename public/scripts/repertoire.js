@@ -58,7 +58,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
           for (const li of ul.querySelectorAll("li")) {
             const text = li.textContent.toLowerCase();
-            if (keyMatches || text.includes(query)) {
+            const searchMeta = (li.getAttribute("data-search") || "").toLowerCase();
+            if (keyMatches || text.includes(query) || (searchMeta && searchMeta.includes(query))) {
               li.hidden = false;
               ulHasMatch = true;
               matchingSongs++;
@@ -137,13 +138,39 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Category sidebar / horizontal pill active state tracking
+  const navAside = document.querySelector(".leftRep");
+  const navList = document.querySelector(".leftRep ul");
+
+  function keepNavLinkVisible(link) {
+    if (navList && navList.scrollWidth > navList.clientWidth + 1) {
+      const listRect = navList.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const targetLeft =
+        navList.scrollLeft +
+        (linkRect.left - listRect.left) -
+        navList.clientWidth / 2 +
+        linkRect.width / 2;
+      navList.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    } else if (navAside && navAside.scrollHeight > navAside.clientHeight + 1) {
+      const asideRect = navAside.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      if (linkRect.top < asideRect.top + 8) {
+        const targetTop = navAside.scrollTop + (linkRect.top - asideRect.top) - 12;
+        navAside.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      } else if (linkRect.bottom > asideRect.bottom - 8) {
+        const targetTop = navAside.scrollTop + (linkRect.bottom - asideRect.bottom) + 12;
+        navAside.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      }
+    }
+  }
+
   function setActiveCategoryLink(hash) {
     if (!hash) return;
     for (const link of navLinks) {
       const isMatch = link.getAttribute("href") === hash;
       link.classList.toggle("active", isMatch);
       if (isMatch) {
-        link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        keepNavLinkVisible(link);
       }
     }
   }
