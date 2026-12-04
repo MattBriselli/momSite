@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const { SITE_URL, VENUES_DATA, REGION_META, CATEGORY_META } = require('./generate-seo-assets');
 const REVIEWS = require('./data/reviews.json');
+const FAQS = require('./data/faqs.json');
 
 const PORT = process.env.PORT || 9000;
 const app = express();
@@ -11,6 +12,7 @@ app.locals.venuesData = VENUES_DATA;
 app.locals.regionMeta = REGION_META;
 app.locals.categoryMeta = CATEGORY_META;
 app.locals.reviews = REVIEWS;
+app.locals.faqs = FAQS;
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());

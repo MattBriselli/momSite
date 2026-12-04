@@ -1,3 +1,6 @@
+# Dependencies
+node_modules/
+
 # Static build output & Firebase cache
 dist/
 .firebase/
