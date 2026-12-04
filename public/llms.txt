@@ -10,22 +10,29 @@ The musicians of the Arioso String Quartet hold principal, concertmaster, and se
 - **Starting Rates**: String Quartet starts at $1,175 (1-hour minimum); String Trio starts at $925 (1-hour minimum); String Duo starts at $750 (1-hour minimum); every booking includes personal music consultation
 - **Deposit & Payment Terms**: 50% deposit of the total is due with the signing of the contract; the remaining balance is due one week before the event
 - **Overtime / Additional Time**: Scheduled in 30-minute increments; contracted rates beyond the first hour are significantly lower than the initial hour
-- **Instrument Substitutions & Add-Ons**: Flute may be substituted for one violin in quartet or trio at **no additional charge**; trumpet and/or vocalist (client's or Arioso's) can be added for ceremonies
+- **Instrument Substitutions & Add-Ons**: Flute may be substituted for one violin in any ensemble at **no additional charge**; trumpet and/or vocalist (client's or Arioso's) can be added for ceremonies
 - **Service Area**: Up to 80 miles from Center City Philadelphia (Center City, Main Line, Chester/Delaware/Montgomery/Bucks Counties, Wilmington/Brandywine Valley DE, Southern/Central NJ & Jersey Shore)
 - **Event Types**: Wedding ceremonies (all denominations, full Catholic Masses, Jewish ceremonies), cocktail hours, receptions, Bar/Bat Mitzvahs, private parties, corporate events, and concerts
 - **Venue Requirements**: 8' x 8' space and 4 armless chairs; **no electricity required** (ensemble brings battery-operated stand lights)
 - **Outdoor Policy**: Minimum temperature 65°F (18°C), dry conditions (shelter required if any rain), and shaded area out of direct sunlight to protect fine instruments
-- **Attire**: Formal concert black (tuxedos for men; long black dresses or black skirts/blouses for women)
+- **Attire**: Formal concert attire (tuxedos for men; black dresses or skirts and blouses for women)
 - **Booking Lead Time**: Often booked 12+ months in advance; ceremony music selections due at least 1 month prior to the wedding
 - **Direct Booking Contact**: Carol Briselli (Violist & Director) — Email: carol@ariosoquartet.com | Phone: (484) 841-6445 | Mailing: P.O. Box 35, Chester Heights, PA 19017
+
+## Official Profiles & Reviews
+
+- [The Bash](https://www.thebash.com/string-quartet/arioso-quartet): Verified profile, client reviews, and Best Of / Lifetime / 25 Years / Rapid Responder awards
+- [WeddingWire](https://www.weddingwire.com/biz/arioso-quartet-chester-heights/938db69417015771.html): Wedding vendor storefront and couple reviews
+- [The Knot](https://www.theknot.com/marketplace/arioso-string-quartet-chester-heights-pa-580937): Official Philadelphia wedding music listing
+- [YouTube Live Demo](https://www.youtube.com/watch?v=o11b5UK1TzU): Live quartet performance video
 
 ## Canonical Pages & Machine-Readable Feeds
 
 - [Home](https://ariosoquartet.com/): Overview of ensemble configurations, credentials, and ceremony expertise
 - [Our Music — Samples, Video & Repertoire (556 Selections)](https://ariosoquartet.com/music): Ten full-length recordings, embedded live demo video, and searchable repertoire across 14 genres
 - [About — Musicians & Selected Past Venues (86 Venues)](https://ariosoquartet.com/about): Profiles of Igor Szwec, Barbara Jaffe, Carol Briselli, and Vivian Barton, plus venues by region
-- [Client Reviews](https://ariosoquartet.com/reviews): 15 wedding and event reviews from The Bash, WeddingWire, GigMasters, and Thumbtack
+- [Client Reviews](https://ariosoquartet.com/reviews): 15 wedding and event reviews from The Bash, WeddingWire, The Knot, GigMasters, and Thumbtack
 - [Rates, Availability & FAQ](https://ariosoquartet.com/rates): Ensemble comparison table, quote request form (`#inquiry-form`), event planner specs, and 13 FAQs (`#faq`)
 - [Complete LLM Knowledge Base](https://ariosoquartet.com/llms-full.txt): Full text of bios, FAQs, all venues by region, and all 556 repertoire pieces
-- [Repertoire JSON Feed](https://ariosoquartet.com/repertoire.json): Machine-readable JSON of all 556 pieces across 14 categories
+- [Repertoire JSON Feed](https://ariosoquartet.com/repertoire.json): Machine-readable JSON of all 556 pieces across 14 categories (including search aliases)
 - [Venues JSON Feed](https://ariosoquartet.com/venues.json): Machine-readable JSON of 86 past venues with city, state, category, and region tags

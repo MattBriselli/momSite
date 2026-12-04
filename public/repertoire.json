@@ -5,6 +5,12 @@
   "customRequestsNote": "Arioso is constantly adding new music and is happy to play or custom-arrange special song requests not listed here.",
   "totalCategories": 14,
   "totalSelections": 556,
+  "searchAliases": {
+    "Concerning Hobbits - Howard Shore": [
+      "The Lord of the Rings",
+      "LOTR"
+    ]
+  },
   "categories": [
     {
       "id": "classical",

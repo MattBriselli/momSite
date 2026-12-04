@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const FAQS = require('./data/faqs.json');
+const REVIEWS = require('./data/reviews.json');
 
 const SITE_URL = (process.env.SITE_URL || 'https://ariosoquartet.com').replace(/\/+$/, '');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -136,6 +138,7 @@ function parseRepertoireFromEjs() {
   const raw = fs.readFileSync(REPERTOIRE_EJS_PATH, 'utf8');
   const boxBlocks = raw.split('<div class="box">').slice(1);
   const categories = [];
+  const searchAliases = {};
   let totalSelections = 0;
 
   for (const block of boxBlocks) {
@@ -156,10 +159,26 @@ function parseRepertoireFromEjs() {
       const groupName = headerText || title;
 
       const liPart = firstLiIndex > -1 ? inner.slice(firstLiIndex) : '';
-      const rawItems = liPart.split(/<li\b[^>]*>/i).slice(1);
-      const songs = rawItems
-        .map((chunk) => decodeEntities(chunk.replace(/<\/li>[\s\S]*$/i, '').split('\n')[0]))
-        .filter(Boolean);
+      const liRegex = /<li\b([^>]*)>([\s\S]*?)(?=<li\b|<\/li>|$)/gi;
+      const songs = [];
+      let liMatch;
+      while ((liMatch = liRegex.exec(liPart)) !== null) {
+        const attrs = liMatch[1] || '';
+        const song = decodeEntities(liMatch[2].split('\n')[0]);
+        if (!song) continue;
+        songs.push(song);
+
+        const aliasMatch = attrs.match(/\bdata-search="([^"]+)"/i);
+        if (aliasMatch) {
+          const aliases = decodeEntities(aliasMatch[1])
+            .split(',')
+            .map((a) => a.trim())
+            .filter(Boolean);
+          if (aliases.length > 0) {
+            searchAliases[song] = aliases;
+          }
+        }
+      }
 
       if (songs.length > 0) {
         if (!groupsMap.has(groupName)) {
@@ -193,6 +212,7 @@ function parseRepertoireFromEjs() {
       'Arioso is constantly adding new music and is happy to play or custom-arrange special song requests not listed here.',
     totalCategories: categories.length,
     totalSelections,
+    searchAliases,
     categories
   };
 }
@@ -306,24 +326,31 @@ The musicians of the Arioso String Quartet hold principal, concertmaster, and se
 - **Starting Rates**: String Quartet starts at $1,175 (1-hour minimum); String Trio starts at $925 (1-hour minimum); String Duo starts at $750 (1-hour minimum); every booking includes personal music consultation
 - **Deposit & Payment Terms**: 50% deposit of the total is due with the signing of the contract; the remaining balance is due one week before the event
 - **Overtime / Additional Time**: Scheduled in 30-minute increments; contracted rates beyond the first hour are significantly lower than the initial hour
-- **Instrument Substitutions & Add-Ons**: Flute may be substituted for one violin in quartet or trio at **no additional charge**; trumpet and/or vocalist (client's or Arioso's) can be added for ceremonies
+- **Instrument Substitutions & Add-Ons**: Flute may be substituted for one violin in any ensemble at **no additional charge**; trumpet and/or vocalist (client's or Arioso's) can be added for ceremonies
 - **Service Area**: Up to 80 miles from Center City Philadelphia (Center City, Main Line, Chester/Delaware/Montgomery/Bucks Counties, Wilmington/Brandywine Valley DE, Southern/Central NJ & Jersey Shore)
 - **Event Types**: Wedding ceremonies (all denominations, full Catholic Masses, Jewish ceremonies), cocktail hours, receptions, Bar/Bat Mitzvahs, private parties, corporate events, and concerts
 - **Venue Requirements**: 8' x 8' space and 4 armless chairs; **no electricity required** (ensemble brings battery-operated stand lights)
 - **Outdoor Policy**: Minimum temperature 65°F (18°C), dry conditions (shelter required if any rain), and shaded area out of direct sunlight to protect fine instruments
-- **Attire**: Formal concert black (tuxedos for men; long black dresses or black skirts/blouses for women)
+- **Attire**: Formal concert attire (tuxedos for men; black dresses or skirts and blouses for women)
 - **Booking Lead Time**: Often booked 12+ months in advance; ceremony music selections due at least 1 month prior to the wedding
 - **Direct Booking Contact**: Carol Briselli (Violist & Director) — Email: carol@ariosoquartet.com | Phone: (484) 841-6445 | Mailing: P.O. Box 35, Chester Heights, PA 19017
+
+## Official Profiles & Reviews
+
+- [The Bash](https://www.thebash.com/string-quartet/arioso-quartet): Verified profile, client reviews, and Best Of / Lifetime / 25 Years / Rapid Responder awards
+- [WeddingWire](https://www.weddingwire.com/biz/arioso-quartet-chester-heights/938db69417015771.html): Wedding vendor storefront and couple reviews
+- [The Knot](https://www.theknot.com/marketplace/arioso-string-quartet-chester-heights-pa-580937): Official Philadelphia wedding music listing
+- [YouTube Live Demo](https://www.youtube.com/watch?v=o11b5UK1TzU): Live quartet performance video
 
 ## Canonical Pages & Machine-Readable Feeds
 
 - [Home](${SITE_URL}/): Overview of ensemble configurations, credentials, and ceremony expertise
 - [Our Music — Samples, Video & Repertoire (${repertoireData.totalSelections} Selections)](${SITE_URL}/music): Ten full-length recordings, embedded live demo video, and searchable repertoire across ${repertoireData.totalCategories} genres
 - [About — Musicians & Selected Past Venues (${venuesData.totalVenuesListed} Venues)](${SITE_URL}/about): Profiles of Igor Szwec, Barbara Jaffe, Carol Briselli, and Vivian Barton, plus venues by region
-- [Client Reviews](${SITE_URL}/reviews): 15 wedding and event reviews from The Bash, WeddingWire, GigMasters, and Thumbtack
-- [Rates, Availability & FAQ](${SITE_URL}/rates): Ensemble comparison table, quote request form (\`#inquiry-form\`), event planner specs, and 13 FAQs (\`#faq\`)
+- [Client Reviews](${SITE_URL}/reviews): ${REVIEWS.length} wedding and event reviews from The Bash, WeddingWire, The Knot, GigMasters, and Thumbtack
+- [Rates, Availability & FAQ](${SITE_URL}/rates): Ensemble comparison table, quote request form (\`#inquiry-form\`), event planner specs, and ${FAQS.length} FAQs (\`#faq\`)
 - [Complete LLM Knowledge Base](${SITE_URL}/llms-full.txt): Full text of bios, FAQs, all venues by region, and all ${repertoireData.totalSelections} repertoire pieces
-- [Repertoire JSON Feed](${SITE_URL}/repertoire.json): Machine-readable JSON of all ${repertoireData.totalSelections} pieces across ${repertoireData.totalCategories} categories
+- [Repertoire JSON Feed](${SITE_URL}/repertoire.json): Machine-readable JSON of all ${repertoireData.totalSelections} pieces across ${repertoireData.totalCategories} categories (including search aliases)
 - [Venues JSON Feed](${SITE_URL}/venues.json): Machine-readable JSON of ${venuesData.totalVenuesListed} past venues with city, state, category, and region tags
 `;
 }
@@ -356,22 +383,8 @@ function buildLlmsFullTxt(repertoireData, venuesData) {
   out += `- Live Demo Video (YouTube): https://www.youtube.com/watch?v=o11b5UK1TzU\n`;
 
   out += `\n## Frequently Asked Questions (${SITE_URL}/rates#faq)\n\n`;
-  const faqs = [
-    ['What do Arioso members wear?', 'Formal concert attire: tuxedos for men and long black dresses or black skirts and blouses for women.'],
-    ['Will you play in two different locations for the ceremony and reception?', 'Yes. The fee is calculated from the start time at the ceremony until the end time at the reception, with travel time between locations included in the fee.'],
-    ['What do you require at the venue?', 'Four armless chairs and roughly 8\' x 8\' of space. Shaded area required outdoors. Battery-operated stand lights are self-provided, so electricity is not needed.'],
-    ['Do you play special requests?', 'Yes, provided sheet music is available for purchase. Custom arrangement fees may apply depending on complexity.'],
-    ['Do you perform outdoors?', 'Yes, provided temperature is at least 65°F, there is no rain (unless under shelter), and the ensemble is in full shade to protect the instruments.'],
-    ['What if one of the musicians gets sick the day of the event?', 'Arioso maintains a roster of equal-caliber colleagues who perform regularly with the ensemble.'],
-    ['How do you know when to start the music for the processional?', 'A cue from the wedding coordinator or venue director starts the first processional; Arioso coordinates all subsequent ceremony timings seamlessly.'],
-    ['When should the music for the ceremony be chosen?', 'No later than one month before the wedding.'],
-    ['Do you perform with other musicians, such as organists or singers?', 'Yes, frequently, with a 15-minute rehearsal right before the ceremony.'],
-    ['Do you come to the wedding rehearsal?', 'No—with hundreds of weddings performed, Arioso arrives early on the wedding day to coordinate with the officiant and coordinator.'],
-    ['Do you take breaks?', 'Only for bookings of 2 hours or more (10 minutes per hour, coordinated at convenient moments).'],
-    ['Are tips expected?', 'Always appreciated, never required.']
-  ];
-  for (const [q, a] of faqs) {
-    out += `### ${q}\n${a}\n\n`;
+  for (const item of FAQS) {
+    out += `### ${item.q}\n${item.aPlain}\n\n`;
   }
 
   out += `## Selected Past Venues by Region (${venuesData.totalVenuesListed} Venues)\n\n`;

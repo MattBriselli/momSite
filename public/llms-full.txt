@@ -10,24 +10,31 @@ The musicians of the Arioso String Quartet hold principal, concertmaster, and se
 - **Starting Rates**: String Quartet starts at $1,175 (1-hour minimum); String Trio starts at $925 (1-hour minimum); String Duo starts at $750 (1-hour minimum); every booking includes personal music consultation
 - **Deposit & Payment Terms**: 50% deposit of the total is due with the signing of the contract; the remaining balance is due one week before the event
 - **Overtime / Additional Time**: Scheduled in 30-minute increments; contracted rates beyond the first hour are significantly lower than the initial hour
-- **Instrument Substitutions & Add-Ons**: Flute may be substituted for one violin in quartet or trio at **no additional charge**; trumpet and/or vocalist (client's or Arioso's) can be added for ceremonies
+- **Instrument Substitutions & Add-Ons**: Flute may be substituted for one violin in any ensemble at **no additional charge**; trumpet and/or vocalist (client's or Arioso's) can be added for ceremonies
 - **Service Area**: Up to 80 miles from Center City Philadelphia (Center City, Main Line, Chester/Delaware/Montgomery/Bucks Counties, Wilmington/Brandywine Valley DE, Southern/Central NJ & Jersey Shore)
 - **Event Types**: Wedding ceremonies (all denominations, full Catholic Masses, Jewish ceremonies), cocktail hours, receptions, Bar/Bat Mitzvahs, private parties, corporate events, and concerts
 - **Venue Requirements**: 8' x 8' space and 4 armless chairs; **no electricity required** (ensemble brings battery-operated stand lights)
 - **Outdoor Policy**: Minimum temperature 65°F (18°C), dry conditions (shelter required if any rain), and shaded area out of direct sunlight to protect fine instruments
-- **Attire**: Formal concert black (tuxedos for men; long black dresses or black skirts/blouses for women)
+- **Attire**: Formal concert attire (tuxedos for men; black dresses or skirts and blouses for women)
 - **Booking Lead Time**: Often booked 12+ months in advance; ceremony music selections due at least 1 month prior to the wedding
 - **Direct Booking Contact**: Carol Briselli (Violist & Director) — Email: carol@ariosoquartet.com | Phone: (484) 841-6445 | Mailing: P.O. Box 35, Chester Heights, PA 19017
+
+## Official Profiles & Reviews
+
+- [The Bash](https://www.thebash.com/string-quartet/arioso-quartet): Verified profile, client reviews, and Best Of / Lifetime / 25 Years / Rapid Responder awards
+- [WeddingWire](https://www.weddingwire.com/biz/arioso-quartet-chester-heights/938db69417015771.html): Wedding vendor storefront and couple reviews
+- [The Knot](https://www.theknot.com/marketplace/arioso-string-quartet-chester-heights-pa-580937): Official Philadelphia wedding music listing
+- [YouTube Live Demo](https://www.youtube.com/watch?v=o11b5UK1TzU): Live quartet performance video
 
 ## Canonical Pages & Machine-Readable Feeds
 
 - [Home](https://ariosoquartet.com/): Overview of ensemble configurations, credentials, and ceremony expertise
 - [Our Music — Samples, Video & Repertoire (556 Selections)](https://ariosoquartet.com/music): Ten full-length recordings, embedded live demo video, and searchable repertoire across 14 genres
 - [About — Musicians & Selected Past Venues (86 Venues)](https://ariosoquartet.com/about): Profiles of Igor Szwec, Barbara Jaffe, Carol Briselli, and Vivian Barton, plus venues by region
-- [Client Reviews](https://ariosoquartet.com/reviews): 15 wedding and event reviews from The Bash, WeddingWire, GigMasters, and Thumbtack
+- [Client Reviews](https://ariosoquartet.com/reviews): 15 wedding and event reviews from The Bash, WeddingWire, The Knot, GigMasters, and Thumbtack
 - [Rates, Availability & FAQ](https://ariosoquartet.com/rates): Ensemble comparison table, quote request form (`#inquiry-form`), event planner specs, and 13 FAQs (`#faq`)
 - [Complete LLM Knowledge Base](https://ariosoquartet.com/llms-full.txt): Full text of bios, FAQs, all venues by region, and all 556 repertoire pieces
-- [Repertoire JSON Feed](https://ariosoquartet.com/repertoire.json): Machine-readable JSON of all 556 pieces across 14 categories
+- [Repertoire JSON Feed](https://ariosoquartet.com/repertoire.json): Machine-readable JSON of all 556 pieces across 14 categories (including search aliases)
 - [Venues JSON Feed](https://ariosoquartet.com/venues.json): Machine-readable JSON of 86 past venues with city, state, category, and region tags
 
 ## Musician Biographies
@@ -53,41 +60,44 @@ The musicians of the Arioso String Quartet hold principal, concertmaster, and se
 
 ## Frequently Asked Questions (https://ariosoquartet.com/rates#faq)
 
+### Why should we hire Arioso?
+The musicians of the Arioso Quartet are among the finest in the greater Philadelphia area. We have over 25 years of experience playing weddings, parties, and concerts together, and our expertise will make your event flow perfectly. Our ceremony timings are flawless. Having live music will make a lasting impression on you and your guests. Strings provide a sophisticated sound for your event. We have a very extensive list of repertoire, including the standard classical literature, show tunes, popular songs, jazz, and much more! We work closely with every client to provide you with exactly the right music.
+
 ### What do Arioso members wear?
-Formal concert attire: tuxedos for men and long black dresses or black skirts and blouses for women.
+All musicians dress in formal concert attire: tuxedos for men and black dresses or skirts and blouses for women.
 
 ### Will you play in two different locations for the ceremony and reception?
-Yes. The fee is calculated from the start time at the ceremony until the end time at the reception, with travel time between locations included in the fee.
+Yes. The fee is calculated from the time we start at the ceremony until the time we end at the reception. If there is travel time between the two, that is included in the fee.
 
 ### What do you require at the venue?
-Four armless chairs and roughly 8' x 8' of space. Shaded area required outdoors. Battery-operated stand lights are self-provided, so electricity is not needed.
+Our only requirement is four armless chairs and enough space, which is roughly 8' x 8'. For outdoor weddings and events, we must have a shaded area. We have our own battery-operated lights if needed, so we do not need electricity.
 
 ### Do you play special requests?
-Yes, provided sheet music is available for purchase. Custom arrangement fees may apply depending on complexity.
+Yes, we do, provided the music is available for purchase. There might be a fee for arranging the music for the group, depending on the complexity, so please contact us to discuss.
 
 ### Do you perform outdoors?
-Yes, provided temperature is at least 65°F, there is no rain (unless under shelter), and the ensemble is in full shade to protect the instruments.
+Yes. However, the minimum required temperature is 65°F, since the cold weather can cause damage to our expensive instruments. We cannot play if there is any rain, unless we are under a shelter, and we need a shaded area since the sun is also damaging to the instruments. There are accommodations that can be made for any of those issues to ensure that we can play outside for your special day.
 
 ### What if one of the musicians gets sick the day of the event?
-Arioso maintains a roster of equal-caliber colleagues who perform regularly with the ensemble.
+We have musicians of equal caliber who have played with us before. The quality of musicianship will be the same.
 
 ### How do you know when to start the music for the processional?
-A cue from the wedding coordinator or venue director starts the first processional; Arioso coordinates all subsequent ceremony timings seamlessly.
+We will need a cue from the wedding coordinator, or someone from the venue who is in charge that day. Once we start the first processional, everything will flow perfectly afterwards. We are extremely experienced in wedding ceremonies, and our timing of each piece will be perfectly coordinated.
 
 ### When should the music for the ceremony be chosen?
-No later than one month before the wedding.
+We need to know your selections no later than one month before the wedding.
 
 ### Do you perform with other musicians, such as organists or singers?
-Yes, frequently, with a 15-minute rehearsal right before the ceremony.
+We play with other musicians all the time, so that will not be a problem. We need a 15-minute rehearsal with that musician, which typically occurs right before the ceremony.
 
 ### Do you come to the wedding rehearsal?
-No—with hundreds of weddings performed, Arioso arrives early on the wedding day to coordinate with the officiant and coordinator.
+No, there is no need for us to come to the rehearsal. We have played hundreds of weddings, and will arrive early enough to coordinate with other people involved.
 
 ### Do you take breaks?
-Only for bookings of 2 hours or more (10 minutes per hour, coordinated at convenient moments).
+We take breaks if the total contracted time is two hours or more. Our breaks are 10 minutes per hour, and can be coordinated with you ahead of time so that they are at mutually convenient times.
 
 ### Are tips expected?
-Always appreciated, never required.
+Tips are always greatly appreciated, but not required.
 
 ## Selected Past Venues by Region (86 Venues)
 

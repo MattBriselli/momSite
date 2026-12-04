@@ -1,10 +1,23 @@
+<%
+  const baseUrl = typeof siteUrl !== 'undefined' ? siteUrl : 'https://ariosoquartet.com';
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': baseUrl + '/#website',
+    name: 'Arioso String Quartet',
+    alternateName: 'Arioso Quartet',
+    url: baseUrl + '/',
+    publisher: { '@id': baseUrl + '/#ensemble' }
+  };
+%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <%- include('../partials/head.ejs', {
         canonicalPath: '/',
         pageTitle: 'Philadelphia Wedding & Event String Musicians',
-        pageDescription: 'The Arioso String Quartet offers live string quartet, trio, and duo music for weddings, ceremonies, cocktail hours, and events across Philadelphia, Southern NJ, and Delaware.'
+        pageDescription: 'The Arioso String Quartet offers live string quartet, trio, and duo music for weddings, ceremonies, cocktail hours, and events across Philadelphia, Southern NJ, and Delaware.',
+        extraJsonLd: websiteSchema
     }) %>
 </head>
 <body>
