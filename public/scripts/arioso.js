@@ -83,6 +83,23 @@ function initResponsiveNavbar() {
     });
   }
 
+  // Close mobile popover menu when clicking any link (handles same-page hash jumps)
+  menu.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (
+      link &&
+      menu.hasAttribute("popover") &&
+      menu.matches(":popover-open, .\\:popover-open") &&
+      typeof menu.hidePopover === "function"
+    ) {
+      try {
+        menu.hidePopover();
+      } catch (_) {
+        // Ignore if already closed
+      }
+    }
+  });
+
   syncNavbarLayout();
 
   if (typeof ResizeObserver !== "undefined") {
@@ -317,32 +334,60 @@ function initVenuesFilter() {
  * 5b. Review Card Line-Clamp "Read more" Toggle
  */
 function initReviewClamp() {
-  const clampables = document.querySelectorAll(".review-body.is-clampable");
+  const clampables = Array.from(document.querySelectorAll(".review-body.is-clampable"));
   if (clampables.length === 0) return;
 
-  const setup = () => {
+  const buttons = new WeakMap();
+
+  const update = () => {
     for (const body of clampables) {
-      if (body.dataset.clampInit === "true") continue;
-      if (body.scrollHeight > body.clientHeight + 2) {
-        body.dataset.clampInit = "true";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "read-more-btn";
-        btn.setAttribute("aria-expanded", "false");
-        btn.textContent = "Read more";
-        btn.addEventListener("click", () => {
-          const expanded = body.classList.toggle("is-expanded");
-          btn.setAttribute("aria-expanded", String(expanded));
-          btn.textContent = expanded ? "Show less" : "Read more";
-        });
-        body.insertAdjacentElement("afterend", btn);
+      let btn = buttons.get(body);
+      const isExpanded = body.classList.contains("is-expanded");
+      const overflows = body.scrollHeight > body.clientHeight + 2;
+
+      if (overflows || isExpanded) {
+        if (!btn) {
+          btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "read-more-btn";
+          btn.setAttribute("aria-expanded", "false");
+          btn.textContent = "Read more";
+          btn.addEventListener("click", () => {
+            const expanded = body.classList.toggle("is-expanded");
+            btn.setAttribute("aria-expanded", String(expanded));
+            btn.textContent = expanded ? "Show less" : "Read more";
+          });
+          body.insertAdjacentElement("afterend", btn);
+          buttons.set(body, btn);
+        }
+        btn.hidden = false;
+      } else if (btn) {
+        btn.hidden = true;
       }
     }
   };
 
-  setup();
+  update();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(setup);
+    document.fonts.ready.then(update);
+  }
+
+  let resizeTimer;
+  const scheduleUpdate = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(update, 100);
+  };
+
+  if (typeof ResizeObserver !== "undefined") {
+    const grid = document.querySelector(".reviews-grid");
+    if (grid) {
+      const ro = new ResizeObserver(scheduleUpdate);
+      ro.observe(grid);
+    } else {
+      window.addEventListener("resize", scheduleUpdate);
+    }
+  } else {
+    window.addEventListener("resize", scheduleUpdate);
   }
 }
 
@@ -441,8 +486,9 @@ function initBookingInquiryForm() {
   const announced = new WeakSet();
 
   const isFieldUserInvalid = (el) => {
+    if (el.classList.contains("user-invalid-fallback")) return true;
     if (supportsUserInvalid) return el.matches(":user-invalid");
-    return el.classList.contains("user-invalid-fallback");
+    return false;
   };
 
   const syncAria = (el, announce = false) => {
@@ -502,11 +548,29 @@ function initBookingInquiryForm() {
       if (st.hasBlurred) updateFallback(el, false);
     });
   } else {
-    form.addEventListener("blur", (e) => syncAria(e.target, true), true);
+    form.addEventListener(
+      "blur",
+      (e) => {
+        const el = e.target;
+        if (el.validity?.valid) el.classList.remove("user-invalid-fallback");
+        syncAria(el, true);
+      },
+      true
+    );
     form.addEventListener("input", (e) => {
-      if (e.target.hasAttribute("aria-invalid")) syncAria(e.target);
+      const el = e.target;
+      if (el.validity?.valid) el.classList.remove("user-invalid-fallback");
+      if (el.hasAttribute("aria-invalid")) syncAria(el);
     });
-    form.addEventListener("change", (e) => syncAria(e.target, true), true);
+    form.addEventListener(
+      "change",
+      (e) => {
+        const el = e.target;
+        if (el.validity?.valid) el.classList.remove("user-invalid-fallback");
+        syncAria(el, true);
+      },
+      true
+    );
   }
 
   form.addEventListener(
@@ -515,8 +579,8 @@ function initBookingInquiryForm() {
       const el = e.target;
       if (!supportsUserInvalid) {
         dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
-        el.classList.add("user-invalid-fallback");
       }
+      el.classList.add("user-invalid-fallback");
       announced.add(el);
       syncAria(el);
     },
@@ -537,15 +601,13 @@ function initBookingInquiryForm() {
     event.preventDefault();
 
     if (!form.checkValidity()) {
-      const firstInvalid = form.querySelector(":invalid");
-      if (firstInvalid) {
-        if (!supportsUserInvalid) {
-          for (const inv of form.querySelectorAll(":invalid")) {
-            inv.classList.add("user-invalid-fallback");
-            syncAria(inv);
-          }
-        }
-        firstInvalid.focus();
+      const invalidFields = form.querySelectorAll(":invalid");
+      for (const inv of invalidFields) {
+        inv.classList.add("user-invalid-fallback");
+        syncAria(inv);
+      }
+      if (invalidFields[0]) {
+        invalidFields[0].focus();
       }
       return;
     }
@@ -633,6 +695,13 @@ function initBookingInquiryForm() {
       }
       if (fallbackActions) fallbackActions.hidden = true;
       form.reset();
+      form.querySelectorAll("input, select, textarea").forEach((el) => {
+        el.classList.remove("user-invalid-fallback", "user-valid-fallback");
+        dirtyState.delete(el);
+        flagged.delete(el);
+        announced.delete(el);
+        syncAria(el);
+      });
     } else {
       if (resultTitle) resultTitle.textContent = "Couldn't Send Automatically";
       if (resultDesc) {
