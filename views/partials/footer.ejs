@@ -84,3 +84,19 @@
         <span>Check Your Date</span>
     </a>
 </div>
+
+<!-- Cloudflare Web Analytics (production-only, guarded against automation and local opt-out) -->
+<script>
+  (function () {
+    if (navigator.webdriver === true) return;
+    if (location.hostname !== 'ariosoquartet.com') return;
+    try {
+      if (localStorage.getItem('ignore_analytics') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token":"67f7468588f44a498b417699f2b09351"}');
+    document.head.appendChild(s);
+  })();
+</script>

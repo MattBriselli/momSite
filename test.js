@@ -68,6 +68,14 @@ test('Arioso String Quartet canonical routes, 301 redirects, SEO schemas & agent
           body.includes('G-83VLJ0XRJ0') && body.includes("h === 'ariosoquartet.com'"),
           `${route.path} includes prod-gated GA4 snippet`
         );
+        t.ok(
+          body.includes('https://static.cloudflareinsights.com/beacon.min.js') &&
+            body.includes('67f7468588f44a498b417699f2b09351') &&
+            body.includes('navigator.webdriver === true') &&
+            body.includes("localStorage.getItem('ignore_analytics') === '1'") &&
+            body.includes("location.hostname !== 'ariosoquartet.com'"),
+          `${route.path} includes guarded Cloudflare Web Analytics beacon`
+        );
         if (route.path === '/') {
           t.ok(
             body.includes('"@type":"WebSite"') && body.includes('"name":"Arioso String Quartet"'),
