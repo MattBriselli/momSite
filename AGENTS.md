@@ -13,10 +13,10 @@
 - `master` was deleted; it was fully contained in `develop`.
 
 ## Workflow
-0. **Always work in a fresh branch.** For every task, branch off `staging` (e.g. `git checkout -b seo-tweaks`), never commit directly to `staging` or `develop`. When the work is verified, merge it into `staging`, then delete the spent branch locally and on GitHub (`git branch -d <name>` and `git push origin --delete <name>`). Check `git status` is clean before starting.
-1. Do new work on that fresh branch, merge it into `staging`, then run `npm test` and `npm run deploy:staging`.
-2. The user's mom reviews the staging URL.
-3. Only after the user confirms she approved, merge `staging` into `develop` (prod), run `npm test`, push, and verify https://ariosoquartet.com.
+0. **Ask first — do not default to `staging`.** Before starting each task, ask the user whether to target `staging`, `develop` (prod), or both.
+1. **Always work in a fresh branch.** Branch off the chosen base branch (e.g. `git checkout -b seo-tweaks`), and never commit directly to `staging` or `develop`. Check `git status` is clean before starting. When the work is verified and merged into the target branch, delete the spent branch locally and on GitHub (`git branch -d <name>` and `git push origin --delete <name>`).
+2. **If targeting `staging`:** merge the verified branch into `staging`, run `npm test` and `npm run deploy:staging`. Once the user's mom reviews the staging URL and the user confirms she approved, merge `staging` into `develop` (prod), run `npm test`, push, and verify https://ariosoquartet.com.
+3. **If targeting `develop` (prod):** merge the verified branch into `develop`, run `npm test`, push (only with the user's explicit go-ahead), and verify https://ariosoquartet.com.
 4. Never push to `develop` without the user's explicit go-ahead.
 
 ## Notes
