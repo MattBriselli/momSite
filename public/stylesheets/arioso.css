@@ -178,6 +178,7 @@ a:hover {
   inset-block-start: 0;
   z-index: 50;
   background-color: rgba(250, 247, 242, 0.96);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
@@ -1503,6 +1504,7 @@ h4 {
   block-size: 0.9em;
   flex-shrink: 0;
   background-color: var(--accent-plum);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z'/%3E%3C/svg%3E") no-repeat center / contain;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z'/%3E%3C/svg%3E") no-repeat center / contain;
   rotate: -90deg;
 }
@@ -1580,6 +1582,7 @@ h4 {
   inset-block-start: 4.35rem;
   z-index: 30;
   background-color: rgba(250, 247, 242, 0.96);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   padding-block: 0.6rem;
   margin-inline: -1rem;
@@ -1925,6 +1928,7 @@ h4 {
   gap: 0.5rem;
   padding: 0.6rem 0.85rem;
   background-color: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-block-start: 1px solid var(--border-strong);
   box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.08);
@@ -2585,6 +2589,7 @@ summary.venue-category-header:hover {
   block-size: 0.75em;
   flex-shrink: 0;
   background-color: var(--accent-plum);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z'/%3E%3C/svg%3E") no-repeat center / contain;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z'/%3E%3C/svg%3E") no-repeat center / contain;
   rotate: -90deg;
   transition: rotate 0.2s ease;
